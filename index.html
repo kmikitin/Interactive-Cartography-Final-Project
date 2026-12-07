@@ -186,16 +186,25 @@
 
 
             // Route Map creation and config
-            // TODO: Dedupe the code
-            let routemap = L.map('routemap-map', {
+            const routemap = L.map('routemap-map', {
                 center: [41.84,-87.73],
-                zoom: 11,
+                zoom: 9,
             })
-            var routemapCanvas = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
+            const routemapCanvas = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
                 attribution: 'Tiles &copy; Esri &mdash; Esri, DeLorme, NAVTEQ',
-                maxZoom: 12,
-                minZoom: 4
+                maxZoom: 15,
+                minZoom: 9
             }).addTo(routemap);
+            const lineStyle = {
+                "color": "#1ced23",
+                "weight": 3,
+                "opacity": 1,
+                "dashArray": '8,8'
+            };
+            L.geoJSON(routes, { style: lineStyle }).addTo(routemap);
+            lineStyle["color"] = "#3388ff"
+            delete lineStyle["dashArray"]
+            L.geoJSON(trails, {style: lineStyle}).addTo(routemap);
         </script>
         <!-- Bootstrap core JS-->
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>

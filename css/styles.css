@@ -10997,6 +10997,13 @@ body {
   font-weight: 700;
   padding: 0.9rem 0;
 }
+#mainNav .nav-link {
+  color: #fff;
+}
+#mainNav .nav-link:hover,
+#mainNav .nav-link:focus {
+  color: #d7eee9;
+}
 #mainNav .navbar-nav .nav-item:hover {
   color: fade(#fff, 80%);
   outline: none;
