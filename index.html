@@ -1,24 +1,28 @@
 <!DOCTYPE html>
 <html>
     <head>
-        <title>Chicago Cycling Routes and</title>
+        <title>Chicago Cycling Routes and Safety</title>
         <link rel="icon" href="assets/bicycle.png">
         <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
         integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
         crossorigin=""/>
         <!-- Bootstrap CSS -->
         <link href="css/styles.css" rel="stylesheet" />
-
+        <!-- Scripts -->
         <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
         integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
         crossorigin=""></script>
         <script src="https://unpkg.com/leaflet.heat@0.2.0/dist/leaflet-heat.js"></script>
+        <!-- Data -->
+        <script type="text/javascript" src="data/bicycle_crashes.js"></script>
+        <script type="text/javascript" src="data/street_routes.js"></script>
+        <script type="text/javascript" src="data/trail_routes.js"></script>
     </head>
     <body id="page-top">
         <!-- Bootstrap Navigation-->
         <nav class="navbar navbar-expand-lg navbar-light fixed-top" id="mainNav">
             <div class="container px-4 px-lg-5">
-                <a class="navbar-brand" href="#page-top">Start Bootstrap</a>
+                <a class="navbar-brand" href="#page-top">Chicago Cycling Routes and Safety</a>
                 <button class="navbar-toggler navbar-toggler-right" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
                     Menu
                     <i class="fas fa-bars"></i>
@@ -60,13 +64,13 @@
         <section class="projects-section bg-light" id="heatmap">
             <div class="container-fluid px-4 px-lg-5">
                 <div class="row gx-4 gx-lg-5 align-items-center">
-                    <div class="col-lg-3">
+                    <div class="col-lg-2">
                         <h4>Crashes Heatmap</h4>
                         <p class="text-black-50 mb-0">
                             Accidents involving cyclists from 2020 - 2026.
                         </p>
                     </div>
-                    <div class="col-lg-9">
+                    <div class="col-lg-10">
                         <div class="map-frame" id="heatmap-map"></div>
                     </div>
                 </div>
@@ -98,15 +102,88 @@
         </footer>
         <script type="text/javascript">
             // Heatmap creation and config
-            let heatmap = L.map('heatmap-map', {
+            const heatmap = L.map('heatmap-map', {
                 center: [41.84,-87.73],
-                zoom: 11,
+                zoom: 10,
             });
-            let heatmapCanvas = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
+            const heatmapCanvas = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
                 attribution: 'Tiles &copy; Esri &mdash; Esri, DeLorme, NAVTEQ',
-                maxZoom: 12,
-                minZoom: 4
+                maxZoom: 15,
+                minZoom: 10
             }).addTo(heatmap);
+
+            function getPoints(severity = null) {
+                return crashes.features
+                .filter(feature => 
+                    severity === null ||
+                    feature.properties.INJURY_CLASSIFICATION === severity
+                )
+                .map(feature => {
+                    const [longitude, latitude] = feature.geometry.coordinates;
+                    return [latitude, longitude];
+                });
+            }
+
+            let heatGradient = {
+                0.2: '#ffffb2',
+                0.4: '#fecc5c',
+                0.6: '#fd8d3c',
+                0.8: '#f03b20',
+                1: '#bd0026'
+            };
+            const heatOptions = {
+                radius: 10,
+                blur: 8,
+                max: 25,
+                maxZoom: 12,
+                gradient: heatGradient
+            }
+            const allHeat = L.heatLayer(getPoints(), heatOptions).addTo(heatmap);
+            const fatalHeat = L.heatLayer(getPoints('FATAL'), heatOptions);
+            const incapacitatedHeat = L.heatLayer(
+                getPoints('INCAPACITATING INJURY'),
+                heatOptions
+            );
+            const nonIncapacitatedHeat = L.heatLayer(
+                getPoints('NONINCAPACITATING INJURY'),
+                heatOptions
+            );
+
+            L.control.layers(null, {
+                'All Data': allHeat,
+                'Fatalities': fatalHeat,
+                'Incapacitating Injuries': incapacitatedHeat,
+                'Non-Incapacitating Injuries': nonIncapacitatedHeat
+            }).addTo(heatmap);
+
+            const legend = L.control({position: 'bottomleft'});
+            legend.onAdd = function(heatmap) {
+                var div = L.DomUtil.create('div', 'legend'),
+                colors = ['#ffffb2', '#fecc5c', '#fd8d3c', '#f03b20', '#bd0026'],
+                labels = ['Lowest', 'Low', 'Medium', 'High', 'Highest'];
+                div.innerHTML = '<b>Cycling Crash <br> Density <br></b>';
+                for (var i = 0; i < colors.length; i++) {
+                    div.innerHTML += '<i style="background:' + colors[i] + '"></i>' + labels[i] + '<br>';
+                }
+                return div;
+            };
+            legend.addTo(heatmap);
+
+            // mechanism to turn layers on/off
+            const heatLayers = [allHeat, fatalHeat, incapacitatedHeat, nonIncapacitatedHeat];
+            heatmap.on('overlayadd', event => {
+                if (!heatLayers.includes(event.layer)) return;
+                // workaround for Leaflet batch processing 
+                // (essentially turn off layers not selected and don't re-add)
+                setTimeout(() => {
+                    heatLayers.forEach(layer => {
+                        if (layer !== event.layer) {
+                            heatmap.removeLayer(layer);
+                        }
+                    });
+                }, 0);
+            });
+
 
             // Route Map creation and config
             // TODO: Dedupe the code
