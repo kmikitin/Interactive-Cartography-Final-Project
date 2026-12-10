@@ -46,3 +46,13 @@
 .severity-option input {
   margin-right: 6px;
 }
+
+.legend i.route-line {
+  width: 28px;
+  height: 0;
+  margin-top: 7px;
+  margin-right: 8px;
+  float: left;
+  border: 0;
+  background: transparent;
+}
