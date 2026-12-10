@@ -11132,6 +11132,25 @@ body {
   width: 100%;
   height: clamp(22rem, 60vh, 36rem);
 }
+.year-filter {
+  margin-top: 1.5rem;
+}
+.year-filter label {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+}
+.year-filter output {
+  color: #50817e;
+  font-variant-numeric: tabular-nums;
+}
+.year-filter input[type="range"] {
+  display: block;
+  width: 100%;
+  accent-color: #50817e;
+}
 .projects-section .featured-text {
   padding: 2rem;
 }

@@ -1,0 +1,48 @@
+.time-control {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid rgba(0, 0, 0, 0.25);
+  border-radius: 5px;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+  font: 14px/16px Arial, Helvetica, sans-serif;
+}
+
+.range-slider {
+  width: 170px;
+  accent-color: #50817e;
+}
+
+.temporal-legend {
+  min-width: 2.75rem;
+  color: #111;
+  font-size: 16px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.severity-control {
+  display: flex;
+  flex-direction: column;
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid rgba(0, 0, 0, 0.25);
+  border-radius: 5px;
+  padding: 10px;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+  font: 14px/16px Arial, Helvetica, sans-serif;
+}
+
+.severity-option {
+  display: block;
+  margin-bottom: 8px;
+}
+
+.severity-option:last-child {
+  margin-bottom: 0;
+}
+
+.severity-option input {
+  margin-right: 6px;
+}
