@@ -11125,6 +11125,14 @@ body {
   margin-bottom: 5rem;
 }
 
+.conclusions-section {
+  padding-top: 10rem;
+  background: linear-gradient(to top, #000 0%, rgba(0, 0, 0, 0.9) 75%, rgba(0, 0, 0, 0.8) 100%);
+}
+.conclusions-section p {
+  margin-bottom: 5rem;
+}
+
 .projects-section {
   padding: 10rem 0;
 }

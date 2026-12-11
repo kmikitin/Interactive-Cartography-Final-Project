@@ -33,6 +33,7 @@
                         <li class="nav-item"><a class="nav-link" href="#background">Background</a></li>
                         <li class="nav-item"><a class="nav-link" href="#heatmap">Cycling Heatmap</a></li>
                         <li class="nav-item"><a class="nav-link" href="#routemap">Cycling Routes</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#conclusions">Insights</a></li>
                     </ul>
                 </div>
             </div>
@@ -53,10 +54,33 @@
                 <div class="row gx-4 gx-lg-5 justify-content-center">
                     <div class="col-lg-8">
                         <h2 class="text-white mb-4">Chicago is an incredible city for cycling. But it isn't always the safest.</h2>
-                        <p class="text-white-50">
-                            In 2026 alone 6 cyclists have died and nearly 2000 have been injured in accidents. I'm interested in exploring whether these accidents
-                            are due to friction points cause by Chicago bike infrastructure or something else. Check out the maps below to see cycling crash density and
-                            explore the routes available to cycle in the city.
+                        <div class="row gx-4 gx-lg-5 mb-4">
+                            <div class="col-6">
+                                <h3 class="footer-heading">The Good</h3>
+                                <ul class="text-white-50 text-start">
+                                    <li>522 miles of bike network in 2026<sup><a href="#source-6">[6]</a></sup></li>
+                                    <ul>
+                                        <li>136 of the miles added since 2021 have been "low stress"<sup><a href="#source-5">[5]</a></sup></li>
+                                    </ul>
+                                    <li>7.5 million Divvy rides in 2026 as of December<sup><a href="#source-7">[7]</a></sup></li>
+                                    <li>Southside cycling is up <b>170%</b><sup><a href="#source-6">[6]</a></sup></li>
+                                    <li>Drivers blocking bike lines will be ticketed starting in 2027</li>
+                                </ul>
+                            </div>
+                            <div class="col-6">
+                                <h3 class="footer-heading">The Bad</h3>
+                                <ul class="text-white-50 text-start">
+                                    <li>Not enough low-stress infrastructure<sup><a href="#source-6">[6]</a></sup></li>
+                                    <li><b>Crashes involving bikes are up</b><sup><a href="#source-6">[6]</a></sup></li>
+                                    <li>The default speed limit for cars (30mph) is too high<sup><a href="#source-8">[8]</a></sup></li>
+                                    <li>5 fatalities in 2026<sup><a href="#source-9">[9]</a></sup></li>
+                                </ul>
+                            </div>
+                        </div>
+                        <p class="text-white-50 text-start">
+                            Data shows that injurious incidents involving cyclists are increasing. But why? It's possibly that the number is going up due to more people cycling
+                            thanks to increased infrastructure and the Divvy rideshare program. Another possibility is friction points cause by Chicago bike infrastructure. 
+                            Check out the maps below to see cycling crash density and explore the routes available to cycle in the city.
                         </p>
                     </div>
                 </div>
@@ -65,13 +89,13 @@
         <section class="projects-section bg-light" id="heatmap">
             <div class="container-fluid px-4 px-lg-5">
                 <div class="row gx-4 gx-lg-5 align-items-center">
-                    <div class="col-lg-2">
+                    <div class="col-lg-3">
                         <h4>Crashes Heatmap</h4>
                         <p class="text-black-50 mb-0">
                             Accidents involving cyclists from 2020 - 2026. Use the severity filter to compare crash density. Zoom all the way in to see individual crash points and click them for details.
                         </p>
                     </div>
-                    <div class="col-lg-10">
+                    <div class="col-lg-9">
                         <div class="map-frame" id="heatmap-map"></div>
                     </div>
                 </div>
@@ -93,6 +117,26 @@
                 </div>
             </div>
         </section>
+        <section class="conclusions-section text-center" id="conclusions">
+            <div class="container px-4 px-lg-5">
+                <div class="row gx-4 gx-lg-5 justify-content-center">
+                    <div class="col-lg-8">
+                        <h2 class="text-white mb-4">We're headed in the right direction</h2>
+                        <p class="text-white-50">
+                            Chicago has done an incredible job of investing in micromobility in the city, which includes investing in bike infrastructure. 
+                            If it weren't for things like the default speed limit being 30 miles per hour, or the lack of fluid connection between routes, 
+                            this city would probably be one of, if not the, best in the world for cycling. City leaders seem to still be committed to making
+                            improvements, but the slow down of recent years is a reason to stay engaged in activism.
+                            <br> <br>
+                            I'd like to continue to work on this project, performing a network analysis on the cycling routes to discover where pathways 
+                            suddenly drop a cyclist in a dangerous no-man's land before picking up again. I also plan to keep the crash data up to date, 
+                            as a way to track if there's improvement in the future. Adding a slider to that data will likely be the next step, so that 
+                            the data can be viewed per year as a way of performing a comparison.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
         <footer class="footer bg-black text-white-50">
             <div class="container px-4 px-lg-5">
                 <div class="footer-credits">
@@ -102,18 +146,19 @@
                             and troubleshooting broken CSS. Copilot was also used to generate a slider prototype that was not used in the final product.
                         </p>
                     </div>
-                    <h2 class="footer-heading text-center">Credits</h2>
+                    <br>
+                    <h2 class="footer-heading text-center">Credits & Sources</h2>
                     <ul class="footer-credit-list">
-                        <li>
-                            <span>Bicycle icon</span>
+                        <li id="source-1">
+                            <span>[1] Bicycle icon</span>
                             <a href="https://www.flaticon.com/free-icons/bicycle" title="Bicycle icons on Flaticon">Magnific / Flaticon</a>
                         </li>
-                        <li>
-                            <span>Header photo</span>
+                        <li id="source-2">
+                            <span>[2] Header photo</span>
                             <a href="https://www.pexels.com/photo/urban-cycling-scene-in-chicago-with-skyline-reflection-36884697/" title="Chicago cycling photo on Pexels">Roy Serafin / Pexels</a>
                         </li>
-                        <li>
-                            <span>Heatmap Data Sources</span>
+                        <li id="source-3">
+                            <span>[3] Heatmap Data Sources</span>
                             <a 
                                 href="https://data.cityofchicago.org/Transportation/Traffic-Crashes-Crashes/85ca-t3if/about_data"
                                 title="Chicago Data Portal, Traffic Crashes - Crashes">Traffice Crashes - Crashes</a>
@@ -121,14 +166,36 @@
                                 href="https://data.cityofchicago.org/Transportation/Traffic-Crashes-People/u6pd-qa9d/about_data"
                                 title="Chicago Data Portal, Traffic Crashes - People">Traffic Crashes - People</a>
                         </li>
-                        <li>
-                            <span> Route Map Data Source</span>
+                        <li id="source-4">
+                            <span>[4] Route Map Data Source</span>
                             <a 
                                 href="https://hub-cookcountyil.opendata.arcgis.com/datasets/900b69139e874c8f823744d8fd5b71eb_10/explore?location=41.804044%2C-87.887869%2C8.00"
                                 title="Cook County GIS Hub, Off-Street Bike Trails">Cook County Off-Street Bike Trails</a>
                             <a 
                                 href="https://hub-cookcountyil.opendata.arcgis.com/datasets/58249cdf17f24799a11a99fcfbffb18a_11/explore?location=41.802920%2C-87.871208%2C8.00"
                                 title="Cook County GIS Hub, On-Street Bike Routes">Cook County On-Street Bike Routes</a>
+                        </li>
+                        <li id="source-5">
+                            <span>[5] Streetsblog - People for Bikes Chicago rating</span>
+                            <a href="https://chi.streetsblog.org/2026/07/08/this-year-people-for-bikes-city-rating-rated-chicago-as-tied-with-el-paso-as-the-worst-large-us-city-for-biking-heres-cdots-response">
+                                John Greenfield / Complete Streets
+                            </a>
+                        </li>
+                        <li id="source-6">
+                            <span>[6] Biking in Chicago: lanes, safety, Divvy and how the city compares</span>
+                            <a href="https://chicagoexplainer.com/explainers/biking">Chicago Explainer / Nov 2026</a>
+                        </li>
+                        <li id="source-7">
+                            <span>[7] Chicago Divvy Rides 2026</span>
+                            <a href="https://www.chicago.gov/city/en/depts/mayor/press_room/press_releases/2026/december/divvy-annual-record.html">Mayor's Office Press Release / Dec 2026</a>
+                        </li>
+                        <li id="source-8">
+                            <span>[8] Six Things Any City Can Do to Improve Bicycling</span>
+                            <a href="https://www.peopleforbikes.org/news/six-things-any-city-can-do-to-improve-bicycling">People for Bikes / July 2025</a>
+                        </li>
+                        <li id="source-9">
+                            <span>[9] 2026 Injurious Crashes YTD</span>
+                            <a href="https://crashstop.org/chicago/years/2026?types=CYCLIST">Crash Stop Chicago</a>
                         </li>
                     </ul>
                 </div>
